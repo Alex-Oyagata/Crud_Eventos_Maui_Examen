@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Crud_Eventos_Maui_Prueba.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

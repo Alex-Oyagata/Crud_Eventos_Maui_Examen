@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Crud_Eventos_Maui_Prueba.ViewModels"
+             xmlns:models="clr-namespace:Crud_Eventos_Maui_Prueba.Models"
+             x:Class="Crud_Eventos_Maui_Prueba.Views.EventosPage"
+             Title="Gestión de Eventos">
+
+    <Grid RowDefinitions="Auto, Auto, *">
+        <!-- Formulario -->
+        <Frame Grid.Row="0" Margin="10" Padding="15" BackgroundColor="#F8F9FA" BorderColor="LightGray">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Detalle del Evento" FontSize="18" FontAttributes="Bold" TextColor="Black" />
+                <Entry Placeholder="ID (Generado Auto)" Text="{Binding EventoActual.Id}" IsReadOnly="True" TextColor="Gray" PlaceholderColor="Gray" BackgroundColor="Transparent"/>
+                <Entry Placeholder="Título" Text="{Binding EventoActual.Titulo}" TextColor="Black" PlaceholderColor="Gray" BackgroundColor="White"/>
+                <Entry Placeholder="Descripción" Text="{Binding EventoActual.Descripcion}" TextColor="Black" PlaceholderColor="Gray" BackgroundColor="White"/>
+                <DatePicker Date="{Binding EventoActual.Fecha}" TextColor="Black" BackgroundColor="White"/>
+                <Entry Placeholder="Ubicación" Text="{Binding EventoActual.Ubicacion}" TextColor="Black" PlaceholderColor="Gray" BackgroundColor="White"/>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Grid.Column="0" Text="Guardar" Command="{Binding GuardarEventoCommand}" BackgroundColor="#28A745" TextColor="White" />
+                    <Button Grid.Column="1" Text="Limpiar" Command="{Binding NuevoEventoCommand}" BackgroundColor="#6C757D" TextColor="White" />
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Búsqueda -->
+        <Frame Grid.Row="1" Margin="10,0" Padding="10" BackgroundColor="#E9ECEF" BorderColor="LightGray">
+            <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="10">
+                <Entry Grid.Column="0" Placeholder="Buscar por ID..." Text="{Binding SearchId}" Keyboard="Numeric" TextColor="Black" PlaceholderColor="Gray" BackgroundColor="White" />
+                <Button Grid.Column="1" Text="Buscar" Command="{Binding BuscarEventoCommand}" BackgroundColor="#007BFF" TextColor="White" />
+                <Button Grid.Column="2" Text="Ver Todos" Command="{Binding CargarEventosCommand}" BackgroundColor="#17A2B8" TextColor="White" />
+            </Grid>
+        </Frame>
+
+        <!-- Lista de Eventos -->
+        <RefreshView Grid.Row="2" Command="{Binding CargarEventosCommand}" IsRefreshing="False">
+            <CollectionView ItemsSource="{Binding Eventos}" SelectionMode="None" Margin="10">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Evento">
+                        <Frame Margin="0,5" Padding="10" BackgroundColor="White" BorderColor="LightGray">
+                            <Grid ColumnDefinitions="*, Auto, Auto" RowDefinitions="Auto, Auto, Auto">
+                                <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="5">
+                                    <Label Text="{Binding Id, StringFormat='ID: {0} -'}" FontAttributes="Bold" FontSize="16" TextColor="Black" />
+                                    <Label Text="{Binding Titulo}" FontAttributes="Bold" FontSize="16" TextColor="Black" />
+                                </HorizontalStackLayout>
+                                <Label Grid.Row="1" Grid.Column="0" Text="{Binding Descripcion}" FontSize="14" TextColor="DarkGray" />
+                                <HorizontalStackLayout Grid.Row="2" Grid.Column="0" Spacing="5">
+                                    <Label Text="{Binding Fecha, StringFormat='{0:d}'}" FontSize="12" TextColor="Black" />
+                                    <Label Text="-" FontSize="12" TextColor="Black" />
+                                    <Label Text="{Binding Ubicacion}" FontSize="12" TextColor="Black" />
+                                </HorizontalStackLayout>
+                                
+                                <Button Grid.Row="0" Grid.RowSpan="3" Grid.Column="1" Margin="5" Text="Editar" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:EventosViewModel}}, Path=SeleccionarEventoCommand}" CommandParameter="{Binding .}" BackgroundColor="#FFC107" TextColor="Black" />
+                                <Button Grid.Row="0" Grid.RowSpan="3" Grid.Column="2" Margin="5" Text="Eliminar" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:EventosViewModel}}, Path=EliminarEventoCommand}" CommandParameter="{Binding .}" BackgroundColor="Red" TextColor="White" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>
